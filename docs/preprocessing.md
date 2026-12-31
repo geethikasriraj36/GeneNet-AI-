@@ -421,4 +421,23 @@ TRRUST represents literature-curated regulatory relationships, not experimentall
 
 The mapped network is therefore used as a reference regulatory network for downstream integration and analysis. Excluded interactions are not necessarily biologically irrelevant; they are outside the current expression dataset or lack an unambiguous annotation.
 
+### TRRUST database version and download information
+
+- Database: TRRUST
+- Version: TRRUST v2
+- Species: Homo sapiens
+- Downloaded file: `trrust_rawdata.human.tsv`
+- Download date: 2026-12-31
+- Download source: https://www.grnpedia.org/trrust/data/trrust_rawdata.human.tsv
+- Official database page: https://www.grnpedia.org/trrust/
+- Database publication: Han et al. (2018), Nucleic Acids Research.
+- DOI: https://doi.org/10.1093/nar/gkx1013
+
+TRRUST v2 is a manually curated human and mouse transcriptional regulatory network database. It provides transcription-factor-to-target-gene interactions, regulatory modes and supporting literature evidence.
+
+The downloaded human network was retained as the raw reference file. Duplicate records were consolidated during preprocessing while preserving different reported regulatory modes and supporting PubMed references.
+
+The downloaded snapshot contained 9,396 source records. The processed network contained 9,384 unique TF-target-regulation records after consolidation of exact duplicate records.
+
+The processing statistics describe the downloaded file and should not be confused with the interaction totals displayed on the current TRRUST website.
 
