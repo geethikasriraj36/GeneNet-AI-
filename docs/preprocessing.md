@@ -351,4 +351,74 @@ The generated files are stored under `data/processed/`.
 This processed gene-level expression matrix provides the input for downstream differential expression analysis and gene regulatory network construction.
 
 
+##  11. TRRUST Human Regulatory Network Preprocessing
+
+### Source
+
+- Database: TRRUST v2
+- Organism: Homo sapiens
+- Raw file: `data/reference/trrust_rawdata.human.tsv`
+- Processed file: `data/processed/trrust_human_processed.tsv`
+- Network source: https://www.grnpedia.org/trrust/
+
+### Processing
+
+The raw TRRUST dataset contains 9,396 regulatory interaction records.
+
+The preprocessing script `preprocessing/process_trrust.py`:
+
+- Validates the four input columns.
+- Preserves Activation, Repression, and Unknown regulatory modes.
+- Consolidates exact duplicate TF-target-regulation records.
+- Retains distinct PubMed references.
+- Records the number of original records represented by each processed record.
+
+Results:
+- Original records: 9,396
+- Processed records: 9,384
+- Exact duplicate records consolidated: 12
+
+### Entrez ID mapping
+
+The script `preprocessing/map_trrust_to_entrez.py` maps gene symbols to Entrez Gene IDs using GPL570 annotation.
+
+Only unambiguous symbol-to-Entrez mappings are accepted. Interactions are retained only when both genes occur in the GSE15372 gene expression matrix.
+
+Output:
+- `data/processed/trrust_human_entrez.tsv`
+- `data/processed/trrust_mapping_exclusions.tsv`
+
+Mapping results:
+
+| Metric | Count |
+|---|---:|
+| Original processed interactions | 9,384 |
+| Mapped interactions | 8,982 |
+| Excluded interactions | 402 |
+| Unique mapped TFs | 761 |
+| Unique mapped targets | 2,372 |
+
+Exclusion reasons:
+
+| Reason | Count |
+|---|---:|
+| Target not in expression matrix | 228 |
+| TF not in expression matrix | 104 |
+| Ambiguous or missing annotation | 70 |
+
+The mapped network contains:
+- Activation: 3,011
+- Repression: 1,850
+- Unknown: 4,121
+
+All mapped TF and target IDs were verified against the expression matrix. No missing PubMed references or gene symbols were found.
+
+The mapped network preserves conflicting regulatory modes as separate interactions rather than forcing a single regulatory direction.
+
+### Interpretation and limitations
+
+TRRUST represents literature-curated regulatory relationships, not experimentally confirmed interactions in the specific GSE15372 ovarian cancer cell-line experiment.
+
+The mapped network is therefore used as a reference regulatory network for downstream integration and analysis. Excluded interactions are not necessarily biologically irrelevant; they are outside the current expression dataset or lack an unambiguous annotation.
+
 
