@@ -474,3 +474,43 @@ TRRUST provides literature-curated regulatory relationships. These relationships
 
 All exclusions and mapping decisions should be retained for reproducibility.
 
+## 9. Deliverable filename mapping
+
+The following files fulfil the functions specified in the original project allocation. The implementation uses more descriptive filenames than the initial proposed names.
+
+| Originally specified | Implemented filename | Purpose |
+|---|---|---|
+| `data/processed/GSE15372_expression.csv` | `data/processed/GSE15372_gene_expression.csv` | Final gene-level expression matrix |
+| `preprocessing/gene_mapping.py` | `preprocessing/map_probes_to_genes.py` | Maps GPL570 probes to gene identifiers |
+
+The implemented files are retained to avoid breaking existing preprocessing scripts and downstream references. The alternative filenames are documented here for reproducibility and team hand-off.
+
+## 10. Expression–TRRUST Gene Overlap
+
+The processed GSE15372 gene-expression matrix was compared with the Entrez-mapped human TRRUST v2 regulatory network.
+
+### Overlap statistics
+
+| Measurement | Count |
+|---|---:|
+| Unique genes in GSE15372 expression matrix | 20,848 |
+| Unique transcription factor genes | 761 |
+| Unique target genes | 2,372 |
+| Unique genes in TRRUST network | 2,724 |
+| Genes shared between expression and TRRUST | 2,724 |
+
+### Coverage
+
+- Expression genes represented in the TRRUST network: 13.07%.
+- TRRUST network genes represented in the expression matrix: 100%.
+
+### Interpretation
+
+All 2,724 unique genes represented in the mapped TRRUST network are present in the GSE15372 gene-expression matrix.
+
+These genes represent 13.07% of the total 20,848 genes in the expression matrix.
+
+The complete network-gene overlap is consistent with the mapping procedure, which retained regulatory interactions only when both transcription factor and target gene identifiers were represented in the expression matrix.
+
+These statistics describe gene-level overlap and do not establish that every regulatory interaction is active in the experimental conditions.
+

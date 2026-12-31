@@ -441,3 +441,20 @@ The downloaded snapshot contained 9,396 source records. The processed network co
 
 The processing statistics describe the downloaded file and should not be confused with the interaction totals displayed on the current TRRUST website.
 
+### Expression–TRRUST overlap validation
+
+The final GSE15372 gene-expression matrix was compared with the Entrez-mapped human TRRUST v2 network.
+
+Validation results:
+
+- Expression matrix genes: 20,848
+- Unique transcription factor genes: 761
+- Unique target genes: 2,372
+- Unique TRRUST network genes: 2,724
+- Shared expression–network genes: 2,724
+- Expression genes represented in the network: 13.07%
+- TRRUST network genes represented in the expression matrix: 100%
+
+All unique genes in the mapped TRRUST network were found in the GSE15372 expression matrix.
+
+This confirms gene-identifier compatibility between the primary expression dataset and the mapped regulatory network. It does not demonstrate that every curated regulatory interaction is experimentally active.

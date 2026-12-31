@@ -1037,5 +1037,35 @@ Do not merge it directly with GSE15372 because the cancer type, cell line and ex
 
 \- NCBI GEO sample records: GSM1173257–GSM1173262
 
+## Final GEO Dataset Audit — Verification Checklist
 
+The five candidate GEO datasets were reviewed for their experimental design, platform, sample groups, treatment conditions, expression-data availability and suitability for separate analysis or external validation.
+
+| GEO accession | Drug | Cancer type | Platform and sample annotations | Suitability |
+|---|---|---|---|---|
+| GSE47856 | Cisplatin | Ovarian cancer | GPL6244; sample groups and treatment design documented | Independent acute-response comparison |
+| GSE13525 | Carboplatin | Ovarian cancer | GPL570; time-dependent treatment and control groups documented | Separate platinum-response analysis |
+| GSE42387 | Oxaliplatin | Colorectal cancer | GPL16297; parental, oxaliplatin-resistant and SN-38-resistant groups documented | Acquired resistance comparison |
+| GSE30011 | Oxaliplatin | Colorectal cancer | GPL2006; sensitive and resistant cell-line groups documented | Independent resistance comparison |
+| GSE48244 | Cisplatin | Lung cancer | GPL6244; untreated and cisplatin-surviving groups documented | Independent survival-response comparison |
+
+### Final verification requirements
+
+Before using these datasets in downstream analysis:
+
+1. Verify every GSM accession and its sample description against the original NCBI GEO record.
+2. Confirm the platform accession and annotation version.
+3. Confirm treatment concentration, exposure duration and biological replicate information from the original experimental description.
+4. Verify whether the available expression data are raw or processed.
+5. Record the expression measurement type and normalization method.
+6. Preserve the original experimental groups and avoid combining biologically different conditions.
+7. Analyse datasets from different platforms independently unless a justified cross-platform integration method is used.
+
+### Final interpretation
+
+GSE42387 and GSE30011 are particularly relevant to acquired oxaliplatin resistance. GSE47856, GSE13525 and GSE48244 provide complementary information about platinum-drug response and survival.
+
+The five datasets are intended for separate analysis or carefully designed external validation. Their expression values should not be directly merged with the primary GSE15372 expression matrix.
+
+**Verification status:** Dataset-level review documented. Final accession-by-accession sample annotation and protocol verification must be completed before publication or final presentation.
 
