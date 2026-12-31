@@ -1,0 +1,11 @@
+sample_id,sample_title,cell_line,condition,biological_replicate,GI50_uM,organism,platform
+GSM385721,"parental A2780 (cisplatin-sensitive), biological rep1",parental A2780,sensitive,1,5,Homo sapiens,GPL570
+GSM385722,"parental A2780 (cisplatin-sensitive), biological rep2",parental A2780,sensitive,2,5,Homo sapiens,GPL570
+GSM385723,"parental A2780 (cisplatin-sensitive), biological rep3",parental A2780,sensitive,3,5,Homo sapiens,GPL570
+GSM385724,"parental A2780 (cisplatin-sensitive), biological rep4",parental A2780,sensitive,4,5,Homo sapiens,GPL570
+GSM385725,"parental A2780 (cisplatin-sensitive), biological rep5",parental A2780,sensitive,5,5,Homo sapiens,GPL570
+GSM385726,"Round5 A2780 (cisplatin-resistant), biological rep1",Round5 A2780,resistant,1,35,Homo sapiens,GPL570
+GSM385727,"Round5 A2780 (cisplatin-resistant), biological rep2",Round5 A2780,resistant,2,35,Homo sapiens,GPL570
+GSM385728,"Round5 A2780 (cisplatin-resistant), biological rep3",Round5 A2780,resistant,3,35,Homo sapiens,GPL570
+GSM385729,"Round5 A2780 (cisplatin-resistant), biological rep4",Round5 A2780,resistant,4,35,Homo sapiens,GPL570
+GSM385730,"Round5 A2780 (cisplatin-resistant), biological rep5",Round5 A2780,resistant,5,35,Homo sapiens,GPL570
